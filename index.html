@@ -12,9 +12,6 @@
     <link rel="icon" href="images/favicon/favicon-16x16.png" sizes="16x16" type="image/png">
     <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
     <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 
   <script>
     // Apply saved theme before paint to avoid a flash
@@ -27,10 +24,12 @@
 
   <style>
     :root {
-      /* 15px everywhere narrow, easing to 15.75px on a wide desktop. The
+      /* 17px everywhere narrow, easing to 17.75px on a wide desktop: the
+         serif (Songti SC) reads smaller than a sans at the same size, so the
+         news and paper text land near the reference site's 16-17px. The
          travel is deliberately small: the page should read the same size on
          a laptop and a large monitor, not grow with the window. */
-      --u: clamp(15px, 0.08vw + 14.4px, 15.75px);
+      --u: clamp(17px, 0.08vw + 16.4px, 17.75px);
       --text: #1a2230;
       --text-light: #5b6778;
       --muted: #8a95a4;
@@ -86,15 +85,23 @@
       text-size-adjust: 100%;
     }
 
+    /* The serif stack of kennymckormick.github.io: DFPLiSong where it is
+       installed, Songti SC on a Mac, Georgia elsewhere. */
+    @font-face { font-family: "DFPLiSong SC2"; src: local("DFPLiSongSC2-W3"), local("华康俪宋P W3"), local("华康俪宋P"); font-style: normal; font-weight: 300 400; font-display: swap; }
+    @font-face { font-family: "DFPLiSong SC2"; src: local("DFPLiSongSC2-W5"), local("华康俪宋P W5"); font-style: normal; font-weight: 500 600; font-display: swap; }
+    @font-face { font-family: "DFPLiSong SC2"; src: local("DFPLiSongSC2-W7"), local("华康俪宋P W7"); font-style: normal; font-weight: 700 900; font-display: swap; }
+
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: "DFPLiSong SC2", "Songti SC", "STSong", Georgia, serif;
       font-size: calc(var(--u) * 1);
       line-height: 1.65;
       font-feature-settings: "tnum" 0, "kern" 1;
       text-rendering: optimizeLegibility;
       color: var(--text);
       background: var(--bg);
-      -webkit-font-smoothing: antialiased;
+      /* Default smoothing: "antialiased" thins Songti's bold into soft grey
+         strokes; the default keeps it dark and crisp. */
+      -webkit-font-smoothing: auto;
     }
 
     /* One column, about as wide as pinzhenchen.github.io's 900px, so the
@@ -157,7 +164,7 @@
     }
 
     .bio h1 {
-      font-family: 'Newsreader', Georgia, serif;
+      font-family: inherit;
       font-size: calc(var(--u) * 2.2);
       font-weight: 600;
       line-height: 1.08;
@@ -412,7 +419,7 @@
 
 
     section h2 {
-      font-family: 'Newsreader', Georgia, serif;
+      font-family: inherit;
       font-size: calc(var(--u) * 1.5);
       font-weight: 600;
       line-height: 1.15;
