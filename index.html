@@ -262,18 +262,76 @@
       background: var(--bg);
     }
 
+    /* Once the page scrolls, the header folds into one short row: a small
+       photo, the name and the icons. The shell keeps its full height in the
+       page (the script locks it), so nothing below jumps; only the folded
+       bar and the tabs are painted, and the page shows through the rest. */
+    @media (min-width: 601px) and (min-height: 501px) {
+      .top-shell.compact {
+        height: var(--shell-full-h, auto);
+        padding-top: 0;
+        background: none;
+        pointer-events: none;
+      }
+
+      .top-shell.compact .intro-header,
+      .top-shell.compact .tabs { pointer-events: auto; }
+
+      .top-shell.compact .intro-header {
+        gap: 14px;
+        padding: 6px 44px;
+        margin-bottom: 0;
+        background: var(--bg);
+      }
+
+      .top-shell.compact .avatar { width: 40px; height: 40px; padding: 2px; }
+
+      .top-shell.compact .bio {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .top-shell.compact .bio h1 {
+        font-size: calc(var(--u) * 1.4);
+        margin-bottom: 0;
+        white-space: nowrap;
+      }
+
+      .top-shell.compact .role { display: none; }
+
+      .top-shell.compact .profile-links { flex-wrap: nowrap; gap: 14px; }
+      .top-shell.compact .profile-links a svg { width: 16px; height: 16px; }
+      .top-shell.compact .profile-links .cv-link {
+        font-size: calc(var(--u) * 0.9);
+        line-height: 16px;
+      }
+
+      .top-shell.compact .intro-header .theme-toggle {
+        top: 50%;
+        transform: translateY(-50%);
+      }
+    }
+
     /* ---------- Tabs ---------- */
     /* One row of equal-width tabs between two rules, after
        pinzhenchen.github.io: a tab shades under the pointer and the section
        in view keeps a lighter shade. On a narrow screen it scrolls sideways
        rather than squeezing the labels. */
+    /* The two rules are drawn as gradients that fade out over the last
+       56px at each end, so the row doesn't stop on a hard edge; the 1px
+       padding keeps the tab shading between them. */
     .tabs {
+      --tab-rule: linear-gradient(to right, transparent,
+        var(--tab-line) 56px, var(--tab-line) calc(100% - 56px), transparent);
       position: relative;
       display: flex;
       height: var(--tabs-h);
-      background: var(--bg);
-      border-top: 1px solid var(--tab-line);
-      border-bottom: 1px solid var(--tab-line);
+      padding: 1px 0;
+      background:
+        var(--tab-rule) top / 100% 1px no-repeat,
+        var(--tab-rule) bottom / 100% 1px no-repeat,
+        var(--bg);
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -325,6 +383,22 @@
     .tabs a.active {
       background: var(--tab-active);
       color: var(--accent);
+    }
+
+    /* The end tabs' shading fades out toward the row's edge too. */
+    .tabs a:first-child:hover,
+    .tabs a:first-child:focus-visible {
+      background: linear-gradient(to right, transparent, var(--tab-hover) 48px);
+    }
+    .tabs a:last-child:hover,
+    .tabs a:last-child:focus-visible {
+      background: linear-gradient(to left, transparent, var(--tab-hover) 48px);
+    }
+    .tabs a.active:first-child {
+      background: linear-gradient(to right, transparent, var(--tab-active) 48px);
+    }
+    .tabs a.active:last-child {
+      background: linear-gradient(to left, transparent, var(--tab-active) 48px);
     }
 
     /* ---------- Content ---------- */
@@ -1232,14 +1306,38 @@
     // The pinned part's height feeds anchor jumps (--shell-h) and the
     // active-section line. On a phone only the tab row is pinned.
     const shell = document.querySelector('.top-shell');
+    const shellHeader = shell.querySelector('.intro-header');
+    const shellTabs = shell.querySelector('.tabs');
     const root = document.documentElement;
     let shellH = 0;
+    let foldAt = 24;
+    let tabsOnly = false;
 
+    // On a wider screen the header folds once the page has scrolled; the
+    // pinned height is that folded bar plus the tabs.
     function measureShell() {
-      const pinned = getComputedStyle(shell).display === 'contents'
-        ? shell.querySelector('.tabs') : shell;
-      shellH = pinned.offsetHeight;
+      tabsOnly = getComputedStyle(shell).display === 'contents';
+      const wasCompact = shell.classList.contains('compact');
+      if (tabsOnly) {
+        shell.classList.remove('compact');
+        shellH = shellTabs.offsetHeight;
+      } else {
+        shell.classList.remove('compact');
+        const fullH = shell.offsetHeight;
+        shell.style.setProperty('--shell-full-h', fullH + 'px');
+        shell.classList.add('compact');
+        shellH = shellHeader.offsetHeight + shellTabs.offsetHeight;
+        // Fold once the page has moved by the height the header gives up,
+        // so the content sits just under the tabs at the moment it folds.
+        foldAt = Math.max(24, fullH - shellH);
+        shell.classList.toggle('compact', wasCompact);
+      }
       root.style.setProperty('--shell-h', shellH + 'px');
+      updateCompact();
+    }
+
+    function updateCompact() {
+      shell.classList.toggle('compact', !tabsOnly && window.scrollY > foldAt);
     }
 
     // Highlight the current section in the tab row
@@ -1284,6 +1382,7 @@
       updateNavFade();
     }
 
+    window.addEventListener('scroll', updateCompact, { passive: true });
     window.addEventListener('scroll', updateActive, { passive: true });
     tabsNav.addEventListener('scroll', updateNavFade, { passive: true });
     window.addEventListener('resize', relayout);
