@@ -236,8 +236,8 @@
     }
 
     /* ---------- Affiliation / experience strip (inside About) ---------- */
-    /* Three open, calm logo columns separated by quiet vertical hairlines —
-       zero heavy boxes or drop shadows, matching the page's editorial feel. */
+    /* Three open, calm logo columns, each framed by short centered fading
+       top/bottom hairlines with short vertical dividers between items. */
     .highlight-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -246,25 +246,31 @@
     }
 
     .highlight-card {
+      --hl-rule: linear-gradient(to right, transparent,
+        var(--border) 18%, var(--border) 82%, transparent);
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: calc(var(--u) * 0.7) clamp(6px, 1.4vw, 16px) calc(var(--u) * 0.6);
+      padding: calc(var(--u) * 1.05) clamp(6px, 1.4vw, 16px) calc(var(--u) * 0.95);
       border-radius: 8px;
-      background: transparent;
+      background-color: transparent;
+      background-image: var(--hl-rule), var(--hl-rule);
+      background-position: center top, center bottom;
+      background-size: 36% 1px, 36% 1px;
+      background-repeat: no-repeat;
       color: var(--text);
       text-decoration: none;
-      transition: background 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     .highlight-card:not(:last-child)::after {
       content: "";
       position: absolute;
       right: calc(clamp(12px, 2vw, 18px) / -2);
-      top: 26%;
-      bottom: 26%;
+      top: 33%;
+      bottom: 33%;
       width: 1px;
       background: var(--border);
       pointer-events: none;
@@ -272,7 +278,7 @@
 
     .highlight-card:hover,
     .highlight-card:focus-visible {
-      background: var(--surface);
+      background-color: var(--surface);
       color: var(--text);
       text-decoration: none;
     }
@@ -925,15 +931,18 @@
     @media (max-width: 600px) {
       .container { padding: 14px 16px 32px; }
       .highlight-grid { grid-template-columns: 1fr; gap: 0; }
-      .highlight-card { padding: 16px 12px; }
-      .highlight-card:not(:last-child)::after {
-        right: 32%;
-        left: 32%;
-        top: auto;
-        bottom: 0;
-        width: auto;
-        height: 1px;
+      .highlight-card {
+        padding: 18px 12px;
+        background-image: var(--hl-rule);
+        background-position: center top;
+        background-size: 22% 1px;
       }
+      .highlight-card:last-child {
+        background-image: var(--hl-rule), var(--hl-rule);
+        background-position: center top, center bottom;
+        background-size: 22% 1px, 22% 1px;
+      }
+      .highlight-card:not(:last-child)::after { display: none; }
       .highlight-logo-wrap { height: 50px; margin-bottom: 8px; }
       .highlight-logo.logo-amazon { height: 44px; transform: translateY(2px); }
       .highlight-logo.logo-vt { height: 46px; }
