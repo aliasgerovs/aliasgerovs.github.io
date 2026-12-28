@@ -234,32 +234,6 @@
       right: 0;
     }
 
-    /* ---------- Research interests ---------- */
-    /* Four equal blocks aligned flush under the About paragraph. */
-    .interests {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .interest {
-      text-align: center;
-      padding: 5px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: calc(var(--u) * 0.9333);
-      font-weight: 500;
-      line-height: 1.5;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 840px) {
-      .interests { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    }
-
     /* ---------- Affiliation / experience cards (inside About) ---------- */
     /* Three equal borderless logo cards that stay side-by-side at every width,
        scaling fluidly so mobile mirrors the desktop layout. */
@@ -280,7 +254,7 @@
       background: rgba(0, 0, 0, 0.03);
       color: var(--text);
       text-decoration: none;
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition: background 0.15s ease;
     }
 
     [data-theme="dark"] .highlight-card {
@@ -292,7 +266,6 @@
       background: rgba(0, 0, 0, 0.055);
       color: var(--text);
       text-decoration: none;
-      transform: translateY(-1px);
     }
 
     [data-theme="dark"] .highlight-card:hover,
@@ -301,7 +274,7 @@
     }
 
     .highlight-logo-wrap {
-      height: clamp(26px, 5vw, 44px);
+      height: clamp(28px, 5.4vw, 50px);
       width: 100%;
       display: flex;
       align-items: center;
@@ -312,14 +285,15 @@
     .highlight-logo {
       display: block;
       width: auto;
-      max-width: 88%;
+      max-width: 84%;
       object-fit: contain;
     }
 
-    /* Optically aligned marks scaling smoothly from phones to desktop. */
-    .highlight-logo.logo-amazon { height: clamp(22px, 4.6vw, 42px); transform: translateY(1px); }
-    .highlight-logo.logo-vt { height: clamp(21px, 4.4vw, 40px); }
-    .highlight-logo.logo-gwu { height: clamp(23px, 4.7vw, 42px); }
+    /* Optically balanced by visual weight across wide (Amazon), medium (VT),
+       and boxy (GW) aspect ratios, scaling smoothly from phones to desktop. */
+    .highlight-logo.logo-amazon { height: clamp(21px, 4.1vw, 38px); transform: translateY(2px); }
+    .highlight-logo.logo-vt { height: clamp(24px, 4.7vw, 44px); }
+    .highlight-logo.logo-gwu { height: clamp(28px, 5.4vw, 50px); }
 
     .highlight-logo.for-dark { display: none; }
     [data-theme="dark"] .highlight-logo.for-light { display: none; }
@@ -328,7 +302,7 @@
     .highlight-text { min-width: 0; width: 100%; }
 
     .highlight-role {
-      font-size: clamp(11px, 2.15vw, calc(var(--u) * 0.9167));
+      font-size: clamp(11px, 2.1vw, calc(var(--u) * 0.88));
       font-weight: 600;
       color: var(--text);
       line-height: 1.25;
@@ -337,7 +311,7 @@
     }
 
     .highlight-dates {
-      font-size: clamp(9.75px, 1.9vw, calc(var(--u) * 0.8333));
+      font-size: clamp(9.75px, 1.85vw, calc(var(--u) * 0.8));
       color: var(--text-light);
       font-variant-numeric: tabular-nums;
       line-height: 1.25;
@@ -949,9 +923,6 @@
         padding-left: 0;
         text-align: left;
       }
-      /* Slightly smaller interest blocks in the 2×2 grid so labels never overflow narrow phones. */
-      .interests { gap: 7px; }
-      .interest { padding: 4px 6px; font-size: clamp(12px, 3.3vw, 14px); }
     }
 
     /* Phones: beside the photo the text would be squeezed, so the photo
@@ -1021,13 +992,7 @@
       <main class="content-column">
         <section id="about" class="intro-block">
           <h2>About</h2>
-          <p>Third-year PhD student in Computer Science at <a href="https://www.vt.edu/">Virginia Tech</a>, working with <a href="https://people.cs.vt.edu/chris/">Dr. Chris Thomas</a> on video-language understanding and cross-modal reasoning. Previously MS at <a href="https://gwu.edu/">George Washington University</a>.</p>
-          <div class="interests">
-            <span class="interest">Vision-Language Models</span>
-            <span class="interest">Multimodal Reasoning</span>
-            <span class="interest">Cross-Modal Retrieval</span>
-            <span class="interest">Information Extraction</span>
-          </div>
+          <p>Third-year PhD student in Computer Science at <a href="https://www.vt.edu/">Virginia Tech</a>, working with <a href="https://people.cs.vt.edu/chris/">Dr. Chris Thomas</a>. Previously MS at <a href="https://gwu.edu/">George Washington University</a>. My research focuses on vision-language models, multimodal reasoning, cross-modal retrieval, and information extraction.</p>
           <div class="highlight-grid">
             <a class="highlight-card" href="https://www.amazon.science/">
               <div class="highlight-logo-wrap">
