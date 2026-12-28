@@ -235,46 +235,46 @@
       right: 0;
     }
 
-    /* ---------- Affiliation / experience cards (inside About) ---------- */
-    /* Three equal borderless logo cards scaled purely with --u so every font
-       and logo keeps the exact same visual proportions from phones to desktop. */
+    /* ---------- Affiliation / experience strip (inside About) ---------- */
+    /* Three open, calm logo columns separated by quiet vertical hairlines —
+       zero heavy boxes or drop shadows, matching the page's editorial feel. */
     .highlight-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(8px, 1.8vw, 16px);
+      gap: clamp(12px, 2vw, 18px);
       margin-top: calc(var(--u) * 1.45);
     }
 
     .highlight-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: calc(var(--u) * 0.72) clamp(4px, 1.4vw, 14px) calc(var(--u) * 0.62);
-      border-radius: 12px;
-      background: #ffffff;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.055);
+      padding: calc(var(--u) * 0.7) clamp(6px, 1.4vw, 16px) calc(var(--u) * 0.6);
+      border-radius: 8px;
+      background: transparent;
       color: var(--text);
       text-decoration: none;
-      transition: background 0.15s ease, box-shadow 0.15s ease;
+      transition: background 0.15s ease;
     }
 
-    [data-theme="dark"] .highlight-card {
-      background: #232326;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.28);
+    .highlight-card:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: calc(clamp(12px, 2vw, 18px) / -2);
+      top: 26%;
+      bottom: 26%;
+      width: 1px;
+      background: var(--border);
+      pointer-events: none;
     }
 
     .highlight-card:hover,
     .highlight-card:focus-visible {
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 10px 26px rgba(15, 23, 42, 0.085);
+      background: var(--surface);
       color: var(--text);
       text-decoration: none;
-    }
-
-    [data-theme="dark"] .highlight-card:hover,
-    [data-theme="dark"] .highlight-card:focus-visible {
-      background: #28282c;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 10px 24px rgba(0, 0, 0, 0.36);
     }
 
     .highlight-logo-wrap {
@@ -924,8 +924,16 @@
 
     @media (max-width: 600px) {
       .container { padding: 14px 16px 32px; }
-      .highlight-grid { grid-template-columns: 1fr; gap: 12px; }
-      .highlight-card { padding: 14px 16px 12px; }
+      .highlight-grid { grid-template-columns: 1fr; gap: 0; }
+      .highlight-card { padding: 16px 12px; }
+      .highlight-card:not(:last-child)::after {
+        right: 32%;
+        left: 32%;
+        top: auto;
+        bottom: 0;
+        width: auto;
+        height: 1px;
+      }
       .highlight-logo-wrap { height: 50px; margin-bottom: 8px; }
       .highlight-logo.logo-amazon { height: 44px; transform: translateY(2px); }
       .highlight-logo.logo-vt { height: 46px; }
