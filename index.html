@@ -247,32 +247,32 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: calc(var(--u) * 0.68) clamp(6px, 1.5vw, 14px) calc(var(--u) * 0.58);
+      padding: calc(var(--u) * 0.68) clamp(4px, 1.4vw, 14px) calc(var(--u) * 0.58);
       border-radius: 8px;
-      background: rgba(0, 0, 0, 0.03);
+      background: rgba(0, 0, 0, 0.018);
       color: var(--text);
       text-decoration: none;
       transition: background 0.15s ease;
     }
 
     [data-theme="dark"] .highlight-card {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.025);
     }
 
     .highlight-card:hover,
     .highlight-card:focus-visible {
-      background: rgba(0, 0, 0, 0.055);
+      background: rgba(0, 0, 0, 0.036);
       color: var(--text);
       text-decoration: none;
     }
 
     [data-theme="dark"] .highlight-card:hover,
     [data-theme="dark"] .highlight-card:focus-visible {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.05);
     }
 
     .highlight-logo-wrap {
-      height: clamp(28px, 4.9vw, 44px);
+      height: clamp(32px, 5.6vw, 52px);
       width: 100%;
       display: flex;
       align-items: center;
@@ -283,15 +283,15 @@
     .highlight-logo {
       display: block;
       width: auto;
-      max-width: 84%;
+      max-width: 88%;
       object-fit: contain;
     }
 
     /* Optically balanced marks that fill the logo slot evenly with uniform
        spacing above the role text across phones, tablets, and desktop. */
-    .highlight-logo.logo-amazon { height: clamp(23px, 4.1vw, 38px); transform: translateY(1px); }
-    .highlight-logo.logo-vt { height: clamp(26px, 4.6vw, 42px); }
-    .highlight-logo.logo-gwu { height: clamp(28px, 4.9vw, 44px); }
+    .highlight-logo.logo-amazon { height: clamp(26px, 4.7vw, 45px); transform: translateY(2px); }
+    .highlight-logo.logo-vt { height: clamp(30px, 5.3vw, 49px); }
+    .highlight-logo.logo-gwu { height: clamp(32px, 5.6vw, 52px); }
 
     .highlight-logo.for-dark { display: none; }
     [data-theme="dark"] .highlight-logo.for-light { display: none; }
@@ -311,7 +311,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: calc(var(--u) * 0.88);
+      font-size: calc(var(--u) * 0.96);
       font-weight: 600;
       color: var(--text);
       line-height: 1.25;
@@ -320,7 +320,7 @@
     }
 
     .highlight-dates {
-      font-size: calc(var(--u) * 0.8);
+      font-size: calc(var(--u) * 0.85);
       color: var(--text-light);
       font-variant-numeric: tabular-nums;
       line-height: 1.25;
