@@ -261,12 +261,13 @@
     }
 
     /* ---------- Affiliation / experience cards (inside About) ---------- */
-    /* Three equal borderless logo cards directly under the About paragraph. */
+    /* Three equal borderless logo cards that stay side-by-side at every width,
+       scaling fluidly so mobile mirrors the desktop layout. */
     .highlight-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 18px;
+      gap: clamp(8px, 1.8vw, 16px);
+      margin-top: clamp(12px, 2vw, 18px);
     }
 
     .highlight-card {
@@ -274,7 +275,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 12px 14px 10px;
+      padding: clamp(9px, 1.3vw, 12px) clamp(6px, 1.5vw, 14px) clamp(8px, 1.1vw, 10px);
       border-radius: 8px;
       background: rgba(0, 0, 0, 0.03);
       color: var(--text);
@@ -300,56 +301,46 @@
     }
 
     .highlight-logo-wrap {
-      height: 44px;
+      height: clamp(26px, 5vw, 44px);
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 7px;
+      margin-bottom: clamp(5px, 0.8vw, 7px);
     }
 
     .highlight-logo {
       display: block;
       width: auto;
-      max-width: 85%;
+      max-width: 88%;
       object-fit: contain;
     }
 
-    /* Optically aligned marks inside the compact cards. */
-    .highlight-logo.logo-amazon { height: 42px; transform: translateY(1px); }
-    .highlight-logo.logo-vt { height: 40px; }
-    .highlight-logo.logo-gwu { height: 42px; }
+    /* Optically aligned marks scaling smoothly from phones to desktop. */
+    .highlight-logo.logo-amazon { height: clamp(22px, 4.6vw, 42px); transform: translateY(1px); }
+    .highlight-logo.logo-vt { height: clamp(21px, 4.4vw, 40px); }
+    .highlight-logo.logo-gwu { height: clamp(23px, 4.7vw, 42px); }
 
     .highlight-logo.for-dark { display: none; }
     [data-theme="dark"] .highlight-logo.for-light { display: none; }
     [data-theme="dark"] .highlight-logo.for-dark { display: block; }
 
-    .highlight-text { min-width: 0; }
+    .highlight-text { min-width: 0; width: 100%; }
 
     .highlight-role {
-      font-size: calc(var(--u) * 0.9167);
+      font-size: clamp(11px, 2.15vw, calc(var(--u) * 0.9167));
       font-weight: 600;
       color: var(--text);
       line-height: 1.25;
-      margin-bottom: 1px;
+      margin-bottom: 2px;
       text-wrap: balance;
     }
 
     .highlight-dates {
-      font-size: calc(var(--u) * 0.8333);
+      font-size: clamp(9.75px, 1.9vw, calc(var(--u) * 0.8333));
       color: var(--text-light);
       font-variant-numeric: tabular-nums;
       line-height: 1.25;
-    }
-
-    @media (max-width: 720px) {
-      .highlight-grid { gap: 12px; }
-      .highlight-card { padding: 10px 10px 9px; }
-      .highlight-logo-wrap { height: 38px; margin-bottom: 5px; }
-      .highlight-logo.logo-amazon { height: 34px; }
-      .highlight-logo.logo-vt { height: 34px; }
-      .highlight-logo.logo-gwu { height: 38px; }
-      .highlight-role { font-size: calc(var(--u) * 0.8667); }
     }
 
     /* ---------- Sticky top ---------- */
@@ -958,14 +949,9 @@
         padding-left: 0;
         text-align: left;
       }
-      /* Slightly smaller interest blocks in the 2×2 grid. */
-      .interest { padding: 4px 8px; font-size: calc(var(--u) * 0.8333); }
-      .highlight-grid { grid-template-columns: 1fr; gap: 10px; }
-      .highlight-card { padding: 11px 14px 10px; }
-      .highlight-logo-wrap { height: 40px; margin-bottom: 6px; }
-      .highlight-logo.logo-amazon { height: 36px; }
-      .highlight-logo.logo-vt { height: 36px; }
-      .highlight-logo.logo-gwu { height: 40px; }
+      /* Slightly smaller interest blocks in the 2×2 grid so labels never overflow narrow phones. */
+      .interests { gap: 7px; }
+      .interest { padding: 4px 6px; font-size: clamp(12px, 3.3vw, 14px); }
     }
 
     /* Phones: beside the photo the text would be squeezed, so the photo
