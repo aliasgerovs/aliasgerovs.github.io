@@ -12,6 +12,9 @@
     <link rel="icon" href="images/favicon/favicon-16x16.png" sizes="16x16" type="image/png">
     <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
     <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400..700&display=swap">
 
   <script>
     // Apply saved theme before paint to avoid a flash
@@ -24,10 +27,9 @@
 
   <style>
     :root {
-      /* Unified fluid typography unit: scales smoothly from ~13.8px on compact
-         phones up to 17.5px at desktop width (~920px+), keeping identical font
-         proportions across every screen size without growing on wide monitors. */
-      --u: clamp(13.8px, 0.68vw + 11.2px, 17.5px);
+      /* Unified fluid typography unit: comfortable 15px on phones easing up to
+         17.5px on desktops (~920px+), keeping clean proportions everywhere. */
+      --u: clamp(15px, 0.5vw + 13px, 17.5px);
       --text: #1a2230;
       --text-light: #5b6778;
       --muted: #8a95a4;
@@ -84,13 +86,14 @@
     }
 
     /* The serif stack of kennymckormick.github.io: DFPLiSong where it is
-       installed, Songti SC on a Mac, Georgia elsewhere. */
+       installed, Songti SC on a Mac, and Noto Serif SC webfont on iOS, Android,
+       and Windows so mobile and desktop keep the same Songti serif. */
     @font-face { font-family: "DFPLiSong SC2"; src: local("DFPLiSongSC2-W3"), local("华康俪宋P W3"), local("华康俪宋P"); font-style: normal; font-weight: 300 400; font-display: swap; }
     @font-face { font-family: "DFPLiSong SC2"; src: local("DFPLiSongSC2-W5"), local("华康俪宋P W5"); font-style: normal; font-weight: 500 600; font-display: swap; }
     @font-face { font-family: "DFPLiSong SC2"; src: local("DFPLiSongSC2-W7"), local("华康俪宋P W7"); font-style: normal; font-weight: 700 900; font-display: swap; }
 
     body {
-      font-family: "DFPLiSong SC2", "Songti SC", "STSong", Georgia, serif;
+      font-family: "DFPLiSong SC2", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
       font-size: calc(var(--u) * 1);
       line-height: 1.65;
       font-feature-settings: "tnum" 0, "kern" 1;
@@ -320,10 +323,11 @@
     }
 
     .highlight-dates {
-      font-size: calc(var(--u) * 0.85);
+      font-size: calc(var(--u) * 0.81);
       color: var(--text-light);
       font-variant-numeric: tabular-nums;
       line-height: 1.25;
+      white-space: nowrap;
     }
 
     /* ---------- Sticky top ---------- */
@@ -916,7 +920,27 @@
     }
 
     @media (max-width: 600px) {
-      .container { padding: 14px 14px 32px; }
+      .container { padding: 14px 16px 32px; }
+      .highlight-grid { grid-template-columns: 1fr; gap: 8px; }
+      .highlight-card {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        gap: 12px;
+        padding: 10px 12px;
+      }
+      .highlight-logo-wrap {
+        width: 92px;
+        height: 36px;
+        flex-shrink: 0;
+        margin-bottom: 0;
+      }
+      .highlight-logo { max-width: 100%; }
+      .highlight-logo.logo-amazon { height: 28px; transform: translateY(2px); }
+      .highlight-logo.logo-vt { height: 32px; }
+      .highlight-logo.logo-gwu { height: 36px; }
+      .highlight-text { align-items: flex-start; }
+      .highlight-role { justify-content: flex-start; margin-bottom: 2px; }
       .pub { flex-direction: column; gap: 12px; }
       .pub-media { width: 100%; }
       .pub-img { height: auto; aspect-ratio: 16 / 9; }
