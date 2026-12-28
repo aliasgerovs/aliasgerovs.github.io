@@ -27,9 +27,9 @@
 
   <style>
     :root {
-      /* Unified fluid typography unit: comfortable 15px on phones easing up to
-         17.5px on desktops (~920px+), keeping clean proportions everywhere. */
-      --u: clamp(15px, 0.5vw + 13px, 17.5px);
+      /* Generous, adaptable root scale: ~17px on phones easing smoothly to
+         17.75px on wide desktops so text reads big and clear everywhere. */
+      --u: clamp(16.8px, 0.12vw + 16.3px, 17.75px);
       --text: #1a2230;
       --text-light: #5b6778;
       --muted: #8a95a4;
@@ -242,7 +242,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(8px, 1.8vw, 16px);
-      margin-top: calc(var(--u) * 1.03);
+      margin-top: calc(var(--u) * 1.45);
     }
 
     .highlight-card {
@@ -250,28 +250,31 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: calc(var(--u) * 0.68) clamp(4px, 1.4vw, 14px) calc(var(--u) * 0.58);
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.018);
+      padding: calc(var(--u) * 0.72) clamp(4px, 1.4vw, 14px) calc(var(--u) * 0.62);
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.055);
       color: var(--text);
       text-decoration: none;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
     }
 
     [data-theme="dark"] .highlight-card {
-      background: rgba(255, 255, 255, 0.025);
+      background: #232326;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.28);
     }
 
     .highlight-card:hover,
     .highlight-card:focus-visible {
-      background: rgba(0, 0, 0, 0.036);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 10px 26px rgba(15, 23, 42, 0.085);
       color: var(--text);
       text-decoration: none;
     }
 
     [data-theme="dark"] .highlight-card:hover,
     [data-theme="dark"] .highlight-card:focus-visible {
-      background: rgba(255, 255, 255, 0.05);
+      background: #28282c;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 10px 24px rgba(0, 0, 0, 0.36);
     }
 
     .highlight-logo-wrap {
@@ -314,7 +317,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: calc(var(--u) * 0.96);
+      font-size: calc(var(--u) * 0.98);
       font-weight: 600;
       color: var(--text);
       line-height: 1.25;
@@ -323,7 +326,7 @@
     }
 
     .highlight-dates {
-      font-size: calc(var(--u) * 0.81);
+      font-size: calc(var(--u) * 0.85);
       color: var(--text-light);
       font-variant-numeric: tabular-nums;
       line-height: 1.25;
@@ -921,26 +924,12 @@
 
     @media (max-width: 600px) {
       .container { padding: 14px 16px 32px; }
-      .highlight-grid { grid-template-columns: 1fr; gap: 8px; }
-      .highlight-card {
-        flex-direction: row;
-        justify-content: flex-start;
-        text-align: left;
-        gap: 12px;
-        padding: 10px 12px;
-      }
-      .highlight-logo-wrap {
-        width: 92px;
-        height: 36px;
-        flex-shrink: 0;
-        margin-bottom: 0;
-      }
-      .highlight-logo { max-width: 100%; }
-      .highlight-logo.logo-amazon { height: 28px; transform: translateY(2px); }
-      .highlight-logo.logo-vt { height: 32px; }
-      .highlight-logo.logo-gwu { height: 36px; }
-      .highlight-text { align-items: flex-start; }
-      .highlight-role { justify-content: flex-start; margin-bottom: 2px; }
+      .highlight-grid { grid-template-columns: 1fr; gap: 12px; }
+      .highlight-card { padding: 14px 16px 12px; }
+      .highlight-logo-wrap { height: 50px; margin-bottom: 8px; }
+      .highlight-logo.logo-amazon { height: 44px; transform: translateY(2px); }
+      .highlight-logo.logo-vt { height: 46px; }
+      .highlight-logo.logo-gwu { height: 50px; }
       .pub { flex-direction: column; gap: 12px; }
       .pub-media { width: 100%; }
       .pub-img { height: auto; aspect-ratio: 16 / 9; }
