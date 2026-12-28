@@ -24,12 +24,10 @@
 
   <style>
     :root {
-      /* 17px everywhere narrow, easing to 17.75px on a wide desktop: the
-         serif (Songti SC) reads smaller than a sans at the same size, so the
-         news and paper text land near the reference site's 16-17px. The
-         travel is deliberately small: the page should read the same size on
-         a laptop and a large monitor, not grow with the window. */
-      --u: clamp(17px, 0.08vw + 16.4px, 17.75px);
+      /* Unified fluid typography unit: scales smoothly from ~13.8px on compact
+         phones up to 17.5px at desktop width (~920px+), keeping identical font
+         proportions across every screen size without growing on wide monitors. */
+      --u: clamp(13.8px, 0.68vw + 11.2px, 17.5px);
       --text: #1a2230;
       --text-light: #5b6778;
       --muted: #8a95a4;
@@ -48,8 +46,8 @@
       --tab-line: #aeb6c1;
       --tab-hover: #e3e8ee;
       --tab-active: #eef1f5;
-      /* Height of the tab row. */
-      --tabs-h: 35px;
+      /* Height of the tab row, scaled proportionally with --u. */
+      --tabs-h: calc(var(--u) * 2);
     }
 
     /* Space grey: the surfaces are near-neutral (2 points of chroma instead
@@ -205,8 +203,8 @@
     .profile-links a:focus-visible { color: var(--accent); }
 
     .profile-links a svg {
-      width: 18px;
-      height: 18px;
+      width: calc(var(--u) * 1.03);
+      height: calc(var(--u) * 1.03);
       display: block;
     }
 
@@ -214,7 +212,7 @@
     .profile-links .cv-link {
       font-size: calc(var(--u) * 1);
       font-weight: 700;
-      line-height: 18px;
+      line-height: calc(var(--u) * 1.03);
       text-decoration: none;
     }
 
@@ -235,13 +233,13 @@
     }
 
     /* ---------- Affiliation / experience cards (inside About) ---------- */
-    /* Three equal borderless logo cards that stay side-by-side at every width,
-       scaling fluidly so mobile mirrors the desktop layout. */
+    /* Three equal borderless logo cards scaled purely with --u so every font
+       and logo keeps the exact same visual proportions from phones to desktop. */
     .highlight-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(8px, 1.8vw, 16px);
-      margin-top: clamp(12px, 2vw, 18px);
+      margin-top: calc(var(--u) * 1.03);
     }
 
     .highlight-card {
@@ -249,7 +247,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: clamp(9px, 1.3vw, 12px) clamp(6px, 1.5vw, 14px) clamp(8px, 1.1vw, 10px);
+      padding: calc(var(--u) * 0.68) clamp(6px, 1.5vw, 14px) calc(var(--u) * 0.58);
       border-radius: 8px;
       background: rgba(0, 0, 0, 0.03);
       color: var(--text);
@@ -274,12 +272,12 @@
     }
 
     .highlight-logo-wrap {
-      height: clamp(28px, 5.4vw, 50px);
+      height: clamp(28px, 4.9vw, 44px);
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: clamp(5px, 0.8vw, 7px);
+      margin-bottom: calc(var(--u) * 0.42);
     }
 
     .highlight-logo {
@@ -289,29 +287,40 @@
       object-fit: contain;
     }
 
-    /* Optically balanced by visual weight across wide (Amazon), medium (VT),
-       and boxy (GW) aspect ratios, scaling smoothly from phones to desktop. */
-    .highlight-logo.logo-amazon { height: clamp(21px, 4.1vw, 38px); transform: translateY(2px); }
-    .highlight-logo.logo-vt { height: clamp(24px, 4.7vw, 44px); }
-    .highlight-logo.logo-gwu { height: clamp(28px, 5.4vw, 50px); }
+    /* Optically balanced marks that fill the logo slot evenly with uniform
+       spacing above the role text across phones, tablets, and desktop. */
+    .highlight-logo.logo-amazon { height: clamp(23px, 4.1vw, 38px); transform: translateY(1px); }
+    .highlight-logo.logo-vt { height: clamp(26px, 4.6vw, 42px); }
+    .highlight-logo.logo-gwu { height: clamp(28px, 4.9vw, 44px); }
 
     .highlight-logo.for-dark { display: none; }
     [data-theme="dark"] .highlight-logo.for-light { display: none; }
     [data-theme="dark"] .highlight-logo.for-dark { display: block; }
 
-    .highlight-text { min-width: 0; width: 100%; }
+    .highlight-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+      width: 100%;
+    }
 
     .highlight-role {
-      font-size: clamp(11px, 2.1vw, calc(var(--u) * 0.88));
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: calc(var(--u) * 0.88);
       font-weight: 600;
       color: var(--text);
       line-height: 1.25;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
       text-wrap: balance;
     }
 
     .highlight-dates {
-      font-size: clamp(9.75px, 1.85vw, calc(var(--u) * 0.8));
+      font-size: calc(var(--u) * 0.8);
       color: var(--text-light);
       font-variant-numeric: tabular-nums;
       line-height: 1.25;
@@ -474,7 +483,7 @@
     .content-column { min-width: 0; }
 
     section {
-      margin-bottom: 44px;
+      margin-bottom: calc(var(--u) * 2.5);
       scroll-margin-top: 32px;
     }
 
@@ -486,7 +495,7 @@
       font-weight: 600;
       line-height: 1.15;
       letter-spacing: -0.008em;
-      margin-bottom: 14px;
+      margin-bottom: calc(var(--u) * 0.8);
     }
 
     .intro-block p {
@@ -536,11 +545,11 @@
 
     /* A company's logo at the start of its news line. */
     .news-logo {
-      width: 15px;
-      height: 15px;
+      width: calc(var(--u) * 0.86);
+      height: calc(var(--u) * 0.86);
       object-fit: contain;
       vertical-align: -2px;
-      margin-right: 7px;
+      margin-right: 6px;
       border-radius: 3px;
     }
 
@@ -897,23 +906,21 @@
       .pub { gap: 16px; }
     }
 
-    /* Narrow screens keep the side-by-side layout with a smaller photo. */
+    /* Narrow screens keep the side-by-side header with a smaller photo;
+       all typography keeps its exact --u ratios across every screen size. */
     @media (max-width: 720px) {
       .intro-header { gap: 16px; padding: 0 34px 0 0; }
       .avatar { width: 80px; height: 80px; padding: 3px; }
-      .bio h1 { font-size: calc(var(--u) * 1.8); }
-      .role { font-size: calc(var(--u) * 0.9333); margin-bottom: 10px; }
+      .role { margin-bottom: 10px; }
       .profile-links { gap: 6px 14px; }
     }
 
     @media (max-width: 600px) {
-      .container { padding: 18px 16px 32px; }
+      .container { padding: 14px 14px 32px; }
       .pub { flex-direction: column; gap: 12px; }
       .pub-media { width: 100%; }
       .pub-img { height: auto; aspect-ratio: 16 / 9; }
-      .news-item, .row { grid-template-columns: 1fr; gap: 0; }
-      /* Award years are short enough to stay beside their text. */
-      #awards .row { gap: 10px; }
+      .news-item, .row { gap: 10px; }
       /* Industry: the dates drop under the role so the role isn't squeezed
          into a narrow column; they line up with the role's text. */
       #experience .edu-item { flex-wrap: wrap; }
@@ -928,18 +935,18 @@
     /* Phones: beside the photo the text would be squeezed, so the photo
        goes on top and the name, role and icons centre below it. */
     @media (max-width: 600px) {
-      .intro-header { flex-direction: column; gap: 10px; padding: 0; }
-      .avatar { width: 96px; height: 96px; }
+      .intro-header { flex-direction: column; gap: 8px; padding: 0; margin-bottom: 14px; }
+      .avatar { width: 88px; height: 88px; }
 
-      /* One row that scrolls sideways, a little tighter so more tabs show. */
-      .tabs a { padding: 0 10px; font-size: calc(var(--u) * 0.8667); }
+      /* One row that scrolls sideways, slightly tighter padding so more tabs show. */
+      .tabs a { padding: 0 10px; }
     }
 
     /* A phone in either orientation: the full header would cover much of the
        screen if pinned, so the shell steps aside and only the tabs stick. */
     @media (max-width: 600px), (max-height: 500px) {
       .top-shell { display: contents; }
-      .tabs { position: sticky; top: 0; z-index: 20; margin-bottom: 32px; }
+      .tabs { position: sticky; top: 0; z-index: 20; margin-bottom: 24px; }
     }
 
     /* Touch screens: a finger-sized hit area around the small controls,
