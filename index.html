@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ali Asgarov</title>
     <meta name="author" content="Ali Asgarov">
-  <meta name="description" content="Ph.D. student at Virginia Tech working on vision-language models and multimodal reasoning.">
+  <meta name="description" content="PhD student at Virginia Tech working on vision-language models and multimodal reasoning.">
   <!-- meta -->
     <link rel="icon" href="images/favicon/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="images/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
@@ -235,16 +235,17 @@
     }
 
     /* ---------- Research interests ---------- */
-    /* The four topics as rounded blocks under the About paragraph. */
+    /* Four equal blocks aligned flush under the About paragraph. */
     .interests {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
       margin-top: 14px;
     }
 
     .interest {
-      padding: 4px 12px;
+      text-align: center;
+      padding: 5px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface);
@@ -253,6 +254,102 @@
       font-weight: 500;
       line-height: 1.5;
       white-space: nowrap;
+    }
+
+    @media (max-width: 840px) {
+      .interests { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    }
+
+    /* ---------- Affiliation / experience cards (inside About) ---------- */
+    /* Three equal borderless logo cards directly under the About paragraph. */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .highlight-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px 14px 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.03);
+      color: var(--text);
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    [data-theme="dark"] .highlight-card {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .highlight-card:hover,
+    .highlight-card:focus-visible {
+      background: rgba(0, 0, 0, 0.055);
+      color: var(--text);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .highlight-card:hover,
+    [data-theme="dark"] .highlight-card:focus-visible {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .highlight-logo-wrap {
+      height: 44px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 7px;
+    }
+
+    .highlight-logo {
+      display: block;
+      width: auto;
+      max-width: 85%;
+      object-fit: contain;
+    }
+
+    /* Optically aligned marks inside the compact cards. */
+    .highlight-logo.logo-amazon { height: 42px; transform: translateY(1px); }
+    .highlight-logo.logo-vt { height: 40px; }
+    .highlight-logo.logo-gwu { height: 42px; }
+
+    .highlight-logo.for-dark { display: none; }
+    [data-theme="dark"] .highlight-logo.for-light { display: none; }
+    [data-theme="dark"] .highlight-logo.for-dark { display: block; }
+
+    .highlight-text { min-width: 0; }
+
+    .highlight-role {
+      font-size: calc(var(--u) * 0.9167);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 1px;
+      text-wrap: balance;
+    }
+
+    .highlight-dates {
+      font-size: calc(var(--u) * 0.8333);
+      color: var(--text-light);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 720px) {
+      .highlight-grid { gap: 12px; }
+      .highlight-card { padding: 10px 10px 9px; }
+      .highlight-logo-wrap { height: 38px; margin-bottom: 5px; }
+      .highlight-logo.logo-amazon { height: 34px; }
+      .highlight-logo.logo-vt { height: 34px; }
+      .highlight-logo.logo-gwu { height: 38px; }
+      .highlight-role { font-size: calc(var(--u) * 0.8667); }
     }
 
     /* ---------- Sticky top ---------- */
@@ -861,9 +958,14 @@
         padding-left: 0;
         text-align: left;
       }
-      /* Slightly smaller interest blocks, so two fit on a line. */
-      .interests { gap: 6px; }
-      .interest { padding: 3px 9px; font-size: calc(var(--u) * 0.8333); }
+      /* Slightly smaller interest blocks in the 2×2 grid. */
+      .interest { padding: 4px 8px; font-size: calc(var(--u) * 0.8333); }
+      .highlight-grid { grid-template-columns: 1fr; gap: 10px; }
+      .highlight-card { padding: 11px 14px 10px; }
+      .highlight-logo-wrap { height: 40px; margin-bottom: 6px; }
+      .highlight-logo.logo-amazon { height: 36px; }
+      .highlight-logo.logo-vt { height: 36px; }
+      .highlight-logo.logo-gwu { height: 40px; }
     }
 
     /* Phones: beside the photo the text would be squeezed, so the photo
@@ -900,7 +1002,7 @@
       <img src="images/avatar.jpg" alt="Ali Asgarov" class="avatar">
       <div class="bio">
         <h1>Ali Asgarov</h1>
-        <p class="role">Ph.D. Student in Computer Science, <a href="https://www.vt.edu/">Virginia Tech</a></p>
+        <p class="role">PhD Student in Computer Science, <a href="https://www.vt.edu/">Virginia Tech</a></p>
         <div class="profile-links">
           <a href="data/resume_aa.pdf" title="CV" class="cv-link">CV</a>
           <a href="https://scholar.google.com/citations?user=IwsCoQwAAAAJ&hl" title="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span>Google Scholar</span></a>
@@ -933,12 +1035,46 @@
       <main class="content-column">
         <section id="about" class="intro-block">
           <h2>About</h2>
-          <p>Third-year Ph.D. student in Computer Science at <a href="https://www.vt.edu/">Virginia Tech</a>, working with <a href="https://people.cs.vt.edu/chris/">Dr. Chris Thomas</a> on video-language understanding and cross-modal reasoning. Previously M.Sc. at <a href="https://gwu.edu/">George Washington University</a>.</p>
+          <p>Third-year PhD student in Computer Science at <a href="https://www.vt.edu/">Virginia Tech</a>, working with <a href="https://people.cs.vt.edu/chris/">Dr. Chris Thomas</a> on video-language understanding and cross-modal reasoning. Previously MS at <a href="https://gwu.edu/">George Washington University</a>.</p>
           <div class="interests">
             <span class="interest">Vision-Language Models</span>
             <span class="interest">Multimodal Reasoning</span>
             <span class="interest">Cross-Modal Retrieval</span>
             <span class="interest">Information Extraction</span>
+          </div>
+          <div class="highlight-grid">
+            <a class="highlight-card" href="https://www.amazon.science/">
+              <div class="highlight-logo-wrap">
+                <img src="images/logos/amazon-wordmark.svg" alt="Amazon" class="highlight-logo logo-amazon for-light">
+                <img src="images/logos/amazon-wordmark-dark.svg" alt="Amazon" class="highlight-logo logo-amazon for-dark">
+              </div>
+              <div class="highlight-text">
+                <div class="highlight-role">PhD Applied Scientist Intern</div>
+                <div class="highlight-dates">Summer &amp; Fall 2026</div>
+              </div>
+            </a>
+
+            <a class="highlight-card" href="https://www.vt.edu/">
+              <div class="highlight-logo-wrap">
+                <img src="images/logos/vt-mark.png" alt="Virginia Tech" class="highlight-logo logo-vt for-light">
+                <img src="images/logos/vt-mark-dark.png" alt="Virginia Tech" class="highlight-logo logo-vt for-dark">
+              </div>
+              <div class="highlight-text">
+                <div class="highlight-role">PhD in Computer Science</div>
+                <div class="highlight-dates">2024 – Present</div>
+              </div>
+            </a>
+
+            <a class="highlight-card" href="https://gwu.edu/">
+              <div class="highlight-logo-wrap">
+                <img src="images/logos/gwu-mark.png" alt="George Washington University" class="highlight-logo logo-gwu for-light">
+                <img src="images/logos/gwu-mark-dark.png" alt="George Washington University" class="highlight-logo logo-gwu for-dark">
+              </div>
+              <div class="highlight-text">
+                <div class="highlight-role">MS in Computer Science</div>
+                <div class="highlight-dates">2022 – 2023</div>
+              </div>
+            </a>
           </div>
         </section>
 
@@ -1215,7 +1351,7 @@
           <div class="edu-item">
             <img src="images/vt.png" alt="Virginia Tech" class="edu-logo">
             <div class="edu-info">
-              <h3>Virginia Tech · Ph.D. in Computer Science</h3>
+              <h3>Virginia Tech · PhD in Computer Science</h3>
               <p>2024 – Present · GPA: 4.0 · Advisor: Dr. Chris Thomas</p>
             </div>
           </div>
@@ -1223,7 +1359,7 @@
           <div class="edu-item">
             <img src="images/gwu.png" alt="George Washington University" class="edu-logo">
             <div class="edu-info">
-              <h3>George Washington University · M.Sc. in Computer Science</h3>
+              <h3>George Washington University · MS in Computer Science</h3>
               <p>2022 – 2023 · GPA: 3.76</p>
             </div>
           </div>
