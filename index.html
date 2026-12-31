@@ -63,8 +63,6 @@
       --hl-card-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.034) 0%, rgba(255, 255, 255, 0.008) 100%);
       --hl-glow: 0.085;
       --hl-glow-hover: 0.16;
-      --hl-rule-a: 0.65;
-      --hl-rule-hover: 1;
       --hl-top-sheen: rgba(255, 255, 255, 0.06);
       --hl-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
       --hl-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.34);
@@ -98,8 +96,6 @@
       --hl-card-hover: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
       --hl-glow: 0.045;
       --hl-glow-hover: 0.09;
-      --hl-rule-a: 0.58;
-      --hl-rule-hover: 0.95;
       --hl-top-sheen: rgba(255, 255, 255, 0.95);
       --hl-shadow: 0 1px 2px rgba(26, 34, 48, 0.025);
       --hl-shadow-hover: 0 10px 24px rgba(26, 34, 48, 0.065);
@@ -357,27 +353,6 @@
       transition: box-shadow 0.24s ease, transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    .highlight-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 12%;
-      right: 12%;
-      height: 1px;
-      background: linear-gradient(
-        to right,
-        transparent,
-        rgb(var(--brand-rgb)) 30%,
-        rgb(var(--brand-rgb)) 70%,
-        transparent
-      );
-      opacity: var(--hl-rule-a);
-      transform: scaleX(0.76);
-      transform-origin: center;
-      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-      pointer-events: none;
-    }
-
     .highlight-card.card-amazon { --brand-rgb: 255, 153, 0; }
     .highlight-card.card-vt { --brand-rgb: 196, 60, 103; }
     .highlight-card.card-gwu { --brand-rgb: 192, 174, 126; }
@@ -409,12 +384,6 @@
 
     .highlight-card:active {
       transform: translateY(-0.5px) scale(0.995);
-    }
-
-    .highlight-card:hover::before,
-    .highlight-card:focus-visible::before {
-      opacity: var(--hl-rule-hover);
-      transform: scaleX(1);
     }
 
     .highlight-logo-wrap {
