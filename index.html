@@ -12,13 +12,30 @@
     <link rel="icon" href="images/favicon/favicon-16x16.png" sizes="16x16" type="image/png">
     <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
     <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#1c1c1e">
 
+  <script>
+    // Follow system color preference (defaulting to dark when unset), with
+    // manual toggle overrides applied before paint to avoid a flash.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var theme = (saved === 'light' || saved === 'dark')
+        ? saved
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', '#ffffff');
+      }
+    })();
+  </script>
+
   <style>
-    /* Space grey dark theme: the surfaces are near-neutral (2 points of chroma
-       instead of 17), so the page reads as graphite rather than navy. The
-       accent stays blue — only the backgrounds lost their cast. */
+    /* Space grey dark theme (default): the surfaces are near-neutral (2 points
+       of chroma instead of 17), so the page reads as graphite rather than navy.
+       The accent stays blue — only the backgrounds lost their cast. */
     :root {
       color-scheme: dark;
       /* Generous, adaptable root scale: ~17px on phones easing smoothly to
@@ -42,19 +59,60 @@
       --tab-line: #55555b;
       --tab-hover: #36363a;
       --tab-active: #2c2c2f;
-      --hl-card-bg: #1e1e20;
-      --hl-card-hover: #242426;
-      --hl-frame: rgba(255, 255, 255, 0.06);
-      --hl-frame-hover: rgba(255, 255, 255, 0.16);
+      --hl-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.034) 0%, rgba(255, 255, 255, 0.01) 100%);
+      --hl-card-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.056) 0%, rgba(255, 255, 255, 0.018) 100%);
+      --hl-glow: 0.068;
+      --hl-glow-hover: 0.135;
+      --hl-rule-a: 0.58;
+      --hl-rule-hover: 0.95;
+      --hl-top-sheen: rgba(255, 255, 255, 0.055);
+      --hl-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      --hl-shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.3);
+      --hl-frame: rgba(255, 255, 255, 0.065);
+      --hl-frame-hover-a: 0.28;
       --hl-frame-w: 1px;
       /* Height of the tab row, scaled proportionally with --u. */
       --tabs-h: calc(var(--u) * 2);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --text: #1a2230;
+      --text-light: #5b6778;
+      --muted: #8a95a4;
+      --accent: #1a5fa8;
+      --accent-hover: #11477f;
+      --border: #e4e9ef;
+      --bg: #ffffff;
+      --surface: #f7f9fb;
+      --tag-bg: #f1f5f9;
+      --badge-bg: #e9f1fb;
+      --badge-text: #1a5fa8;
+      --hl-bg: #fdf1dc;
+      --hl-text: #9a5700;
+      --tab-line: #aeb6c1;
+      --tab-hover: #e3e8ee;
+      --tab-active: #eef1f5;
+      --hl-card-bg: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+      --hl-card-hover: linear-gradient(180deg, #ffffff 0%, #f4f7fa 100%);
+      --hl-glow: 0.038;
+      --hl-glow-hover: 0.078;
+      --hl-rule-a: 0.52;
+      --hl-rule-hover: 0.92;
+      --hl-top-sheen: rgba(255, 255, 255, 0.92);
+      --hl-shadow: 0 1px 2px rgba(26, 34, 48, 0.025);
+      --hl-shadow-hover: 0 10px 24px rgba(26, 34, 48, 0.065);
+      --hl-frame: rgba(26, 34, 48, 0.065);
+      --hl-frame-hover-a: 0.26;
     }
 
     @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
       :root {
         --hl-frame: rgba(255, 255, 255, 0.08);
         --hl-frame-w: 0.5px;
+      }
+      [data-theme="light"] {
+        --hl-frame: rgba(26, 34, 48, 0.075);
       }
     }
 
@@ -161,14 +219,16 @@
 
     /* ---------- Header ---------- */
     /* Photo and text as one group, centred on the page, with the name, role
-       and icons centred on each other beside the photo. */
+       and icons centred on each other beside the photo. The theme switch keeps
+       the right corner; equal padding on both sides keeps the group truly
+       centred and clear of it. */
     .intro-header {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 26px;
-      padding: 0;
+      padding: 0 44px;
       margin-bottom: 18px;
     }
 
@@ -245,7 +305,8 @@
       text-decoration: none;
     }
 
-    .profile-links span {
+    .profile-links span,
+    .theme-text {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -254,8 +315,15 @@
       white-space: nowrap;
     }
 
+    .intro-header .theme-toggle {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+
     /* ---------- Affiliation / experience strip (inside About) ---------- */
-    /* Three calm, subtly tinted cards framed by whisper-thin hairlines. */
+    /* Three sculpted cards with a fading 1px brand top hairline (echoing the
+       tab bar's faded rules) and an ultra-subtle ambient top tint. */
     .highlight-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -264,29 +332,102 @@
     }
 
     .highlight-card {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: calc(var(--u) * 0.95) clamp(10px, 1.5vw, 18px) calc(var(--u) * 0.85);
-      border-radius: 10px;
-      background: var(--hl-card-bg);
-      box-shadow: inset 0 0 0 var(--hl-frame-w) var(--hl-frame);
+      padding: calc(var(--u) * 0.92) clamp(4px, 0.7vw, 10px) calc(var(--u) * 0.82);
+      border-radius: 11px;
+      background:
+        radial-gradient(75% 65% at 50% 0%, rgba(var(--brand-rgb), var(--hl-glow)), transparent 72%),
+        var(--hl-card-bg);
+      box-shadow:
+        inset 0 0 0 var(--hl-frame-w) var(--hl-frame),
+        inset 0 1px 0 var(--hl-top-sheen),
+        var(--hl-shadow);
       color: var(--text);
       text-decoration: none;
-      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      transition: box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
+
+    .highlight-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        rgb(var(--brand-rgb)) 14%,
+        rgb(var(--brand-rgb)) 86%,
+        transparent
+      );
+      opacity: var(--hl-rule-a);
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+
+    .highlight-card::after {
+      content: "\2197";
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      line-height: 1;
+      color: rgba(var(--brand-rgb), 0.78);
+      opacity: 0;
+      transform: translate(-2px, 2px);
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      pointer-events: none;
+    }
+
+    .highlight-card.card-amazon { --brand-rgb: 255, 153, 0; }
+    .highlight-card.card-vt { --brand-rgb: 196, 60, 103; }
+    .highlight-card.card-gwu { --brand-rgb: 192, 174, 126; }
+    [data-theme="light"] .highlight-card.card-vt { --brand-rgb: 134, 31, 65; }
+    [data-theme="light"] .highlight-card.card-gwu { --brand-rgb: 170, 152, 104; }
 
     .highlight-card:hover,
     .highlight-card:focus-visible {
-      background: var(--hl-card-hover);
-      box-shadow: inset 0 0 0 var(--hl-frame-w) var(--hl-frame-hover);
+      background:
+        radial-gradient(75% 65% at 50% 0%, rgba(var(--brand-rgb), var(--hl-glow-hover)), transparent 72%),
+        var(--hl-card-hover);
+      box-shadow:
+        inset 0 0 0 var(--hl-frame-w) rgba(var(--brand-rgb), var(--hl-frame-hover-a)),
+        inset 0 1px 0 var(--hl-top-sheen),
+        var(--hl-shadow-hover);
+      transform: translateY(-2px);
       color: var(--text);
       text-decoration: none;
     }
 
+    .highlight-card:focus-visible {
+      outline: 2px solid rgba(var(--brand-rgb), 0.45);
+      outline-offset: 2px;
+    }
+
+    .highlight-card:active {
+      transform: translateY(-0.5px) scale(0.995);
+    }
+
+    .highlight-card:hover::before,
+    .highlight-card:focus-visible::before {
+      opacity: var(--hl-rule-hover);
+    }
+
+    .highlight-card:hover::after,
+    .highlight-card:focus-visible::after {
+      opacity: 0.85;
+      transform: translate(0, 0);
+    }
+
     .highlight-logo-wrap {
-      height: clamp(32px, 5.6vw, 52px);
+      height: clamp(32px, 5.4vw, 48px);
       width: 100%;
       display: flex;
       align-items: center;
@@ -297,47 +438,61 @@
     .highlight-logo {
       display: block;
       width: auto;
-      max-width: 88%;
+      max-width: 86%;
       object-fit: contain;
+      transform: translateY(var(--logo-y, 0px));
+      transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .highlight-card:hover .highlight-logo,
+    .highlight-card:focus-visible .highlight-logo {
+      transform: translateY(var(--logo-y, 0px)) scale(1.03);
     }
 
     /* Optically balanced marks that fill the logo slot evenly with uniform
        spacing above the role text across phones, tablets, and desktop. */
-    .highlight-logo.logo-amazon { height: clamp(26px, 4.7vw, 45px); transform: translateY(2px); }
-    .highlight-logo.logo-vt { height: clamp(30px, 5.3vw, 49px); }
-    .highlight-logo.logo-gwu { height: clamp(32px, 5.6vw, 52px); }
+    .highlight-logo.logo-amazon { height: clamp(26px, 4.5vw, 42px); --logo-y: 1px; }
+    .highlight-logo.logo-vt { height: clamp(29px, 5.1vw, 46px); }
+    .highlight-logo.logo-gwu { height: clamp(31px, 5.4vw, 48px); }
+
+    .highlight-logo.for-light { display: none; }
+    [data-theme="light"] .highlight-logo.for-dark { display: none; }
+    [data-theme="light"] .highlight-logo.for-light { display: block; }
 
     .highlight-text {
       flex: 1;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       align-items: center;
+      gap: 3px;
       min-width: 0;
       width: 100%;
     }
 
     .highlight-role {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: calc(var(--u) * 0.98);
+      font-size: calc(var(--u) * 0.99);
       font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--text);
-      line-height: 1.25;
-      margin-bottom: 3px;
+      line-height: 1.26;
       text-wrap: balance;
     }
 
-    .highlight-role .mult {
+    .highlight-card .punct {
       font-family: "Songti Web", Georgia, serif;
       font-size: 0.94em;
+    }
+
+    .highlight-role .punct {
       margin: 0 -0.02em 0 0.02em;
     }
 
     .highlight-dates {
-      font-size: calc(var(--u) * 0.85);
+      font-size: calc(var(--u) * 0.88);
       color: var(--text-light);
+      opacity: 0.9;
+      letter-spacing: 0.02em;
       font-variant-numeric: tabular-nums;
       line-height: 1.25;
       white-space: nowrap;
@@ -374,7 +529,7 @@
 
       .top-shell.compact .intro-header {
         gap: 14px;
-        padding: 6px 0;
+        padding: 6px 44px;
         margin-bottom: 0;
         background: var(--bg);
       }
@@ -400,6 +555,11 @@
       .top-shell.compact .profile-links .cv-link {
         font-size: calc(var(--u) * 0.9);
         line-height: 16px;
+      }
+
+      .top-shell.compact .intro-header .theme-toggle {
+        top: 50%;
+        transform: translateY(-50%);
       }
     }
 
@@ -887,6 +1047,33 @@
 
     footer a { color: var(--muted); }
 
+    /* Theme toggle */
+    .theme-toggle {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      cursor: pointer;
+      color: var(--text-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-toggle svg { width: 14px; height: 14px; }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    [data-theme="light"] .icon-sun { display: block; }
+    [data-theme="light"] .icon-moon { display: none; }
+
     @media (max-width: 1180px) {
       .pub { gap: 16px; }
     }
@@ -894,7 +1081,7 @@
     /* Narrow screens keep the side-by-side header with a smaller photo;
        all typography keeps its exact --u ratios across every screen size. */
     @media (max-width: 720px) {
-      .intro-header { gap: 16px; }
+      .intro-header { gap: 16px; padding: 0 34px 0 0; }
       .avatar { width: 80px; height: 80px; padding: 3px; }
       .role { margin-bottom: 10px; }
       .profile-links { gap: 6px 14px; }
@@ -903,11 +1090,11 @@
     @media (max-width: 600px) {
       .container { padding: 14px 16px 32px; }
       .highlight-grid { grid-template-columns: 1fr; gap: 12px; }
-      .highlight-card { padding: 18px 16px; }
-      .highlight-logo-wrap { height: 50px; margin-bottom: 8px; }
-      .highlight-logo.logo-amazon { height: 44px; transform: translateY(2px); }
-      .highlight-logo.logo-vt { height: 46px; }
-      .highlight-logo.logo-gwu { height: 50px; }
+      .highlight-card { padding: 18px 16px 16px; }
+      .highlight-logo-wrap { height: 48px; margin-bottom: 8px; }
+      .highlight-logo.logo-amazon { height: 42px; --logo-y: 1px; }
+      .highlight-logo.logo-vt { height: 45px; }
+      .highlight-logo.logo-gwu { height: 48px; }
       .pub { flex-direction: column; gap: 12px; }
       .pub-media { width: 100%; }
       .pub-img { height: auto; aspect-ratio: 16 / 9; }
@@ -946,6 +1133,7 @@
       .profile-links a, .pub-btn { position: relative; }
       .profile-links a::after,
       .pub-btn::after { content: ""; position: absolute; inset: -11px -7px; }
+      .theme-toggle::after { content: ""; position: absolute; inset: -7px; }
     }
   </style>
 </head>
@@ -967,6 +1155,11 @@
           <a href="mailto:aliasgarov@vt.edu" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Email</span></a>
         </div>
       </div>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Dark / light">
+        <svg class="icon-sun" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="icon-moon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="theme-text">Dark</span>
+      </button>
     </header>
 
     <nav class="tabs" aria-label="Section navigation">
@@ -986,33 +1179,36 @@
           <h2>About</h2>
           <p>Third-year PhD student in Computer Science at <a href="https://www.vt.edu/">Virginia Tech</a>, working with <a href="https://people.cs.vt.edu/chris/">Dr. Chris Thomas</a>. Previously MS at <a href="https://gwu.edu/">George Washington University</a>. My research focuses on vision-language models, multimodal reasoning, cross-modal retrieval, and information extraction.</p>
           <div class="highlight-grid">
-            <a class="highlight-card" href="https://www.amazon.science/">
+            <a class="highlight-card card-amazon" href="https://www.amazon.science/">
               <div class="highlight-logo-wrap">
-                <img src="images/logos/amazon-wordmark-dark.svg" alt="Amazon" class="highlight-logo logo-amazon">
+                <img src="images/logos/amazon-wordmark.svg" alt="Amazon" class="highlight-logo logo-amazon for-light">
+                <img src="images/logos/amazon-wordmark-dark.svg" alt="Amazon" class="highlight-logo logo-amazon for-dark">
               </div>
               <div class="highlight-text">
-                <div class="highlight-role"><span>2<span class="mult">×</span> PhD Applied Scientist Intern</span></div>
+                <div class="highlight-role">2<span class="punct">×</span> PhD Applied Scientist Intern</div>
                 <div class="highlight-dates">Summer &amp; Fall 2026</div>
               </div>
             </a>
 
-            <a class="highlight-card" href="https://www.vt.edu/">
+            <a class="highlight-card card-vt" href="https://www.vt.edu/">
               <div class="highlight-logo-wrap">
-                <img src="images/logos/vt-mark-dark.png" alt="Virginia Tech" class="highlight-logo logo-vt">
+                <img src="images/logos/vt-mark.png" alt="Virginia Tech" class="highlight-logo logo-vt for-light">
+                <img src="images/logos/vt-mark-dark.png" alt="Virginia Tech" class="highlight-logo logo-vt for-dark">
               </div>
               <div class="highlight-text">
                 <div class="highlight-role">PhD in Computer Science</div>
-                <div class="highlight-dates">2024 – Present</div>
+                <div class="highlight-dates">2024 <span class="punct">–</span> Present</div>
               </div>
             </a>
 
-            <a class="highlight-card" href="https://gwu.edu/">
+            <a class="highlight-card card-gwu" href="https://gwu.edu/">
               <div class="highlight-logo-wrap">
-                <img src="images/logos/gwu-mark-dark.png" alt="George Washington University" class="highlight-logo logo-gwu">
+                <img src="images/logos/gwu-mark.png" alt="George Washington University" class="highlight-logo logo-gwu for-light">
+                <img src="images/logos/gwu-mark-dark.png" alt="George Washington University" class="highlight-logo logo-gwu for-dark">
               </div>
               <div class="highlight-text">
                 <div class="highlight-role">MS in Computer Science</div>
-                <div class="highlight-dates">2022 – 2023</div>
+                <div class="highlight-dates">2022 <span class="punct">–</span> 2023</div>
               </div>
             </a>
           </div>
@@ -1341,6 +1537,48 @@
   </div>
 
   <script>
+    function systemTheme() {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      syncThemeLabel();
+    }
+
+    function syncThemeLabel() {
+      const light = document.documentElement.getAttribute('data-theme') === 'light';
+      document.querySelector('.theme-text').textContent = light ? 'Light' : 'Dark';
+      const tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute('content', light ? '#ffffff' : '#1c1c1e');
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try {
+        if (next === systemTheme()) localStorage.removeItem('theme');
+        else localStorage.setItem('theme', next);
+      } catch (e) {}
+    }
+
+    if (window.matchMedia) {
+      const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: light)');
+      const onSchemeChange = (e) => {
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (err) {}
+        if (saved !== 'light' && saved !== 'dark') {
+          applyTheme(e.matches ? 'light' : 'dark');
+        }
+      };
+      if (colorSchemeQuery.addEventListener) colorSchemeQuery.addEventListener('change', onSchemeChange);
+      else if (colorSchemeQuery.addListener) colorSchemeQuery.addListener(onSchemeChange);
+    }
+
     function toggleAbs(btn) {
       const box = btn.closest('.pub-info').querySelector('.abstract');
       box.hidden = !box.hidden;
@@ -1366,6 +1604,8 @@
       btn.textContent = expanded ? 'Show less' : 'Show older news';
       btn.setAttribute('aria-expanded', expanded);
     }
+
+    syncThemeLabel();
 
     // The pinned part's height feeds anchor jumps (--shell-h) and the
     // active-section line. On a phone only the tab row is pinned.
