@@ -12,54 +12,18 @@
     <link rel="icon" href="images/favicon/favicon-16x16.png" sizes="16x16" type="image/png">
     <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
     <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-
-  <script>
-    // Apply saved theme before paint to avoid a flash
-    try {
-      if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    } catch (e) {}
-  </script>
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#1c1c1e">
 
   <style>
+    /* Space grey dark theme: the surfaces are near-neutral (2 points of chroma
+       instead of 17), so the page reads as graphite rather than navy. The
+       accent stays blue — only the backgrounds lost their cast. */
     :root {
+      color-scheme: dark;
       /* Generous, adaptable root scale: ~17px on phones easing smoothly to
          17.75px on wide desktops so text reads big and clear everywhere. */
       --u: clamp(16.8px, 0.12vw + 16.3px, 17.75px);
-      --text: #1a2230;
-      --text-light: #5b6778;
-      --muted: #8a95a4;
-      --accent: #1a5fa8;
-      --accent-hover: #11477f;
-      --border: #e4e9ef;
-      --bg: #ffffff;
-      --surface: #f7f9fb;
-      --tag-bg: #f1f5f9;
-      --badge-bg: #e9f1fb;
-      --badge-text: #1a5fa8;
-      --hl-bg: #fdf1dc;
-      --hl-text: #9a5700;
-      /* Tab row: the rules above and below it, the shade a tab takes under
-         the pointer, and the lighter shade on the section in view. */
-      --tab-line: #aeb6c1;
-      --tab-hover: #e3e8ee;
-      --tab-active: #eef1f5;
-      --hl-card-bg: #fcfcfd;
-      --hl-card-hover: #f6f8fa;
-      --hl-card-bg: #fcfcfd;
-      --hl-card-hover: #f6f8fa;
-      --hl-frame: rgba(26, 34, 48, 0.055);
-      --hl-frame-hover: rgba(26, 34, 48, 0.16);
-      --hl-frame-w: 1px;
-      /* Height of the tab row, scaled proportionally with --u. */
-      --tabs-h: calc(var(--u) * 2);
-    }
-
-    /* Space grey: the surfaces are near-neutral (2 points of chroma instead
-       of 17), so the page reads as graphite rather than navy. The accent
-       stays blue — only the backgrounds lost their cast. */
-    [data-theme="dark"] {
       --text: #ececee;
       --text-light: #a9a9b0;
       --muted: #90909a;
@@ -73,24 +37,24 @@
       --badge-text: #9cc9f5;
       --hl-bg: #3a2a10;
       --hl-text: #f3c47a;
+      /* Tab row: the rules above and below it, the shade a tab takes under
+         the pointer, and the lighter shade on the section in view. */
       --tab-line: #55555b;
       --tab-hover: #36363a;
       --tab-active: #2c2c2f;
       --hl-card-bg: #1e1e20;
       --hl-card-hover: #242426;
-      --hl-card-bg: #1e1e20;
-      --hl-card-hover: #242426;
       --hl-frame: rgba(255, 255, 255, 0.06);
       --hl-frame-hover: rgba(255, 255, 255, 0.16);
+      --hl-frame-w: 1px;
+      /* Height of the tab row, scaled proportionally with --u. */
+      --tabs-h: calc(var(--u) * 2);
     }
 
     @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
       :root {
-        --hl-frame: rgba(26, 34, 48, 0.075);
-        --hl-frame-w: 0.5px;
-      }
-      [data-theme="dark"] {
         --hl-frame: rgba(255, 255, 255, 0.08);
+        --hl-frame-w: 0.5px;
       }
     }
 
@@ -197,16 +161,14 @@
 
     /* ---------- Header ---------- */
     /* Photo and text as one group, centred on the page, with the name, role
-       and icons centred on each other beside the photo. The theme switch keeps the
-       right corner; equal padding on both sides keeps the group truly
-       centred and clear of it. */
+       and icons centred on each other beside the photo. */
     .intro-header {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 26px;
-      padding: 0 44px;
+      padding: 0;
       margin-bottom: 18px;
     }
 
@@ -283,20 +245,13 @@
       text-decoration: none;
     }
 
-    .profile-links span,
-    .theme-text {
+    .profile-links span {
       position: absolute;
       width: 1px;
       height: 1px;
       overflow: hidden;
       clip: rect(0 0 0 0);
       white-space: nowrap;
-    }
-
-    .intro-header .theme-toggle {
-      position: absolute;
-      top: 0;
-      right: 0;
     }
 
     /* ---------- Affiliation / experience strip (inside About) ---------- */
@@ -351,10 +306,6 @@
     .highlight-logo.logo-amazon { height: clamp(26px, 4.7vw, 45px); transform: translateY(2px); }
     .highlight-logo.logo-vt { height: clamp(30px, 5.3vw, 49px); }
     .highlight-logo.logo-gwu { height: clamp(32px, 5.6vw, 52px); }
-
-    .highlight-logo.for-dark { display: none; }
-    [data-theme="dark"] .highlight-logo.for-light { display: none; }
-    [data-theme="dark"] .highlight-logo.for-dark { display: block; }
 
     .highlight-text {
       flex: 1;
@@ -423,7 +374,7 @@
 
       .top-shell.compact .intro-header {
         gap: 14px;
-        padding: 6px 44px;
+        padding: 6px 0;
         margin-bottom: 0;
         background: var(--bg);
       }
@@ -449,11 +400,6 @@
       .top-shell.compact .profile-links .cv-link {
         font-size: calc(var(--u) * 0.9);
         line-height: 16px;
-      }
-
-      .top-shell.compact .intro-header .theme-toggle {
-        top: 50%;
-        transform: translateY(-50%);
       }
     }
 
@@ -941,33 +887,6 @@
 
     footer a { color: var(--muted); }
 
-    /* Theme toggle */
-    .theme-toggle {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      width: 30px;
-      height: 30px;
-      padding: 0;
-      cursor: pointer;
-      color: var(--text-light);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .theme-toggle svg { width: 14px; height: 14px; }
-
-    .theme-toggle:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .icon-sun { display: block; }
-    .icon-moon { display: none; }
-    [data-theme="dark"] .icon-sun { display: none; }
-    [data-theme="dark"] .icon-moon { display: block; }
-
     @media (max-width: 1180px) {
       .pub { gap: 16px; }
     }
@@ -975,7 +894,7 @@
     /* Narrow screens keep the side-by-side header with a smaller photo;
        all typography keeps its exact --u ratios across every screen size. */
     @media (max-width: 720px) {
-      .intro-header { gap: 16px; padding: 0 34px 0 0; }
+      .intro-header { gap: 16px; }
       .avatar { width: 80px; height: 80px; padding: 3px; }
       .role { margin-bottom: 10px; }
       .profile-links { gap: 6px 14px; }
@@ -1027,7 +946,6 @@
       .profile-links a, .pub-btn { position: relative; }
       .profile-links a::after,
       .pub-btn::after { content: ""; position: absolute; inset: -11px -7px; }
-      .theme-toggle::after { content: ""; position: absolute; inset: -7px; }
     }
   </style>
 </head>
@@ -1049,11 +967,6 @@
           <a href="mailto:aliasgarov@vt.edu" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Email</span></a>
         </div>
       </div>
-      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Light / dark">
-        <svg class="icon-sun" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        <svg class="icon-moon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-text">Light</span>
-      </button>
     </header>
 
     <nav class="tabs" aria-label="Section navigation">
@@ -1075,8 +988,7 @@
           <div class="highlight-grid">
             <a class="highlight-card" href="https://www.amazon.science/">
               <div class="highlight-logo-wrap">
-                <img src="images/logos/amazon-wordmark.svg" alt="Amazon" class="highlight-logo logo-amazon for-light">
-                <img src="images/logos/amazon-wordmark-dark.svg" alt="Amazon" class="highlight-logo logo-amazon for-dark">
+                <img src="images/logos/amazon-wordmark-dark.svg" alt="Amazon" class="highlight-logo logo-amazon">
               </div>
               <div class="highlight-text">
                 <div class="highlight-role"><span>2<span class="mult">×</span> PhD Applied Scientist Intern</span></div>
@@ -1086,8 +998,7 @@
 
             <a class="highlight-card" href="https://www.vt.edu/">
               <div class="highlight-logo-wrap">
-                <img src="images/logos/vt-mark.png" alt="Virginia Tech" class="highlight-logo logo-vt for-light">
-                <img src="images/logos/vt-mark-dark.png" alt="Virginia Tech" class="highlight-logo logo-vt for-dark">
+                <img src="images/logos/vt-mark-dark.png" alt="Virginia Tech" class="highlight-logo logo-vt">
               </div>
               <div class="highlight-text">
                 <div class="highlight-role">PhD in Computer Science</div>
@@ -1097,8 +1008,7 @@
 
             <a class="highlight-card" href="https://gwu.edu/">
               <div class="highlight-logo-wrap">
-                <img src="images/logos/gwu-mark.png" alt="George Washington University" class="highlight-logo logo-gwu for-light">
-                <img src="images/logos/gwu-mark-dark.png" alt="George Washington University" class="highlight-logo logo-gwu for-dark">
+                <img src="images/logos/gwu-mark-dark.png" alt="George Washington University" class="highlight-logo logo-gwu">
               </div>
               <div class="highlight-text">
                 <div class="highlight-role">MS in Computer Science</div>
@@ -1431,23 +1341,6 @@
   </div>
 
   <script>
-    function syncThemeLabel() {
-      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      document.querySelector('.theme-text').textContent = dark ? 'Dark' : 'Light';
-    }
-
-    function toggleTheme() {
-      const html = document.documentElement;
-      const dark = html.getAttribute('data-theme') === 'dark';
-      if (dark) {
-        html.removeAttribute('data-theme');
-      } else {
-        html.setAttribute('data-theme', 'dark');
-      }
-      try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
-      syncThemeLabel();
-    }
-
     function toggleAbs(btn) {
       const box = btn.closest('.pub-info').querySelector('.abstract');
       box.hidden = !box.hidden;
@@ -1473,8 +1366,6 @@
       btn.textContent = expanded ? 'Show less' : 'Show older news';
       btn.setAttribute('aria-expanded', expanded);
     }
-
-    syncThemeLabel();
 
     // The pinned part's height feeds anchor jumps (--shell-h) and the
     // active-section line. On a phone only the tab row is pinned.
